@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  Built on Animated ASCII Portrait (MIT License)
+  https://github.com/aiwithaarzoo/animated-ASCII-portrait
+  See LICENSE in this folder for full attribution.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#050506" />
+  <title>For PIHU</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff4f79' d='M32 57.5S7 41.8 7 22.8C7 14.3 13.5 8 21.3 8c4.6 0 8.8 2.2 10.7 5.7C33.9 10.2 38.1 8 42.7 8 50.5 8 57 14.3 57 22.8c0 19-25 34.7-25 34.7z'/%3E%3C/svg%3E" />
+
+  <!-- Noto Sans font families so every script renders cleanly without missing glyphs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+KR:wght@400;600&family=Noto+Sans+SC:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="portrait" aria-label="An animated portrait of PIHU drawn with ASCII characters"></canvas>
+
+  <!-- Floating phrase layer for tap/click bursts -->
+  <div id="tap-phrases" aria-hidden="true"></div>
+
+  <!-- Main cycling multilingual phrase -->
+  <div id="phrase-stage" aria-live="polite" aria-atomic="true">
+    <div id="phrase-main" class="phrase-text"></div>
+    <div id="phrase-lang" class="phrase-lang"></div>
+  </div>
+
+  <!-- Mobile-friendly theme toggle (same as pressing T) -->
+  <button id="theme-toggle" type="button" aria-label="Toggle dark or paper theme" title="Toggle theme (T)">
+    <span class="icon-sun" aria-hidden="true">&#9728;</span>
+    <span class="icon-moon" aria-hidden="true">&#9790;</span>
+  </button>
+
+  <!-- Shown only when no photo is embedded yet -->
+  <div id="welcome" hidden>
+    <h1>For PIHU</h1>
+    <p>Turn any photo into a living, breathing portrait made of characters.<br />
+       Your photo stays on your computer: nothing is uploaded.</p>
+    <label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden /></label>
+    <p class="small">or drop one anywhere on this page</p>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script src="portrait.js"></script>
+  <script src="phrases.js"></script>
+  <!-- Your baked photo + settings (created by tools/embed-photo.js) -->
+  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="animated-ascii.js"></script>
+</body>
+</html>
